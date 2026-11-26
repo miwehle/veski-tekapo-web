@@ -2,7 +2,7 @@ name: Publish Tekapo landscape download
 on:
   push:
     branches: [main]
-    paths: [.github/workflows/publish-landscape.yml]
+    paths: [.github/workflows/publish-landscape.yml, flight.json]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,17 +19,19 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
       - name: Download verified landscape release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir site
+          cp flight.json site/
           gh release download tekapo-streaming-pages-probe-1 --repo "${{ github.repository }}" --pattern 'tekapo_full_detail_streaming-1.zip' --dir site
           cd site
           echo '4f1fd472e04d569ad8d804d63c02bd93934fbb1af5ae8265f9e345a2a58fb420  tekapo_full_detail_streaming-1.zip' > tekapo_full_detail_streaming-1.zip.sha256
           sha256sum --check tekapo_full_detail_streaming-1.zip.sha256
-          printf '%s\n' '<!doctype html><meta charset="utf-8"><title>VeSKi Â· Lake Tekapo</title><h1>Lake Tekapo Â· Download-Vorversuch</h1><p>Gesamtes Gebiet mit 30-cm- und 2,4-m-Texturen. Download: etwa 556 MB.</p><p><a href="tekapo_full_detail_streaming-1.zip">Landschaftspaket herunterladen</a> Â· <a href="tekapo_full_detail_streaming-1.zip.sha256">SHA-256</a></p><p>Landschaftsdaten: LINZ. Quellen und Lizenzangaben sind im Paket enthalten.</p>' > index.html
+          printf '%s\n' '<!doctype html><meta charset="utf-8"><title>VeSKi · Lake Tekapo</title><h1>Lake Tekapo · Download-Vorversuch</h1><p>Gesamtes Gebiet mit 30-cm- und 2,4-m-Texturen. Download: etwa 556 MB.</p><p><a href="tekapo_full_detail_streaming-1.zip">Landschaftspaket herunterladen</a> · <a href="tekapo_full_detail_streaming-1.zip.sha256">SHA-256</a></p><p>Landschaftsdaten: LINZ. Quellen und Lizenzangaben sind im Paket enthalten.</p>' > index.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site

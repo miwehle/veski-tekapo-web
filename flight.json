@@ -1,0 +1,13 @@
+{
+  "api": 1,
+  "title": "Cessna 172P über Lake Tekapo",
+  "vehicle": "cessna172",
+  "extension": "cessna172",
+  "base": "tekapo_full_detail_streaming",
+  "package": {
+    "id": "tekapo_full_detail_streaming",
+    "url": "tekapo_full_detail_streaming-1.zip",
+    "bytes": 556433626,
+    "sha256": "4f1fd472e04d569ad8d804d63c02bd93934fbb1af5ae8265f9e345a2a58fb420"
+  }
+}
